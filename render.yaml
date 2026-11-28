@@ -1,0 +1,29 @@
+﻿databases:
+  - name: mlvhr-demo-db
+    plan: free
+    databaseName: mlvhr_demo
+    user: mlvhr_demo
+
+services:
+  - type: web
+    name: mlvhr-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health/
+    envVars:
+      - key: DJANGO_DEPLOYMENT
+        value: "true"
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: MLVHR_DEMO_PASSWORD
+        generateValue: true
+      - key: MLVHR_DEMO_MODE
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mlvhr-demo-db
+          property: connectionString
